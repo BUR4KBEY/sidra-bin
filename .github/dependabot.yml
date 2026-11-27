@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions in .github/workflows current
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Give a compromised action release time to be caught before it is proposed here
+    cooldown:
+      default-days: 7
