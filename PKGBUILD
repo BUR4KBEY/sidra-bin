@@ -7,33 +7,43 @@ pkgdesc="An elegant Apple Music desktop client for Linux. No frippery, just qual
 arch=('x86_64')
 url="https://github.com/wimpysworld/sidra"
 license=('BlueOak-1.0.0')
+# Matches upstream's own pacman target (build.pacman.depends in package.json)
 depends=(
     'alsa-lib'
     'at-spi2-core'
+    'cairo'
     'dbus'
+    'expat'
     'glib2'
+    'glibc'
     'gtk3'
     'hicolor-icon-theme'
-    'libdrm'
+    'libcups'
+    'libgcc'
     'libnotify'
+    'libpulse'
     'libsecret'
     'libx11'
+    'libxcb'
     'libxcomposite'
     'libxdamage'
     'libxext'
     'libxfixes'
+    'libxkbcommon'
     'libxrandr'
-    'libxtst'
     'mesa'
     'nspr'
     'nss'
+    'pango'
+    'systemd-libs'
+    'util-linux'
+    'xdg-utils'
 )
 optdepends=(
-    'libappindicator-gtk3: system tray / indicator icon support'
+    'gnome-shell-extension-appindicator: system tray icon on GNOME'
     'playerctl: CLI media control via MPRIS'
-    'pipewire: PipeWire audio backend'
+    'pipewire-pulse: PipeWire audio backend'
     'pulseaudio: PulseAudio backend'
-    'xdg-utils: open links in the default browser'
 )
 provides=('sidra')
 conflicts=('sidra')
