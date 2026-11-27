@@ -41,6 +41,8 @@ pkgbase = sidra-bin
 	provides = sidra
 	conflicts = sidra
 	options = !strip
+	source = sidra-bin-1.3.2-LICENSE::https://raw.githubusercontent.com/wimpysworld/sidra/1.3.2/LICENSE
+	sha256sums = 8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004
 	source_x86_64 = sidra-bin-1.3.2.AppImage::https://github.com/wimpysworld/sidra/releases/download/1.3.2/Sidra-linux-x86_64.AppImage
 	sha256sums_x86_64 = 15616d82676f9b32a887ccd790cbd24c577e0627fd3b82cc2fca7addcc09ba73
 

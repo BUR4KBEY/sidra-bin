@@ -50,10 +50,15 @@ conflicts=('sidra')
 options=('!strip')
 
 # AppImage artifact name has no version (see appImage.artifactName in package.json)
+# The AppImage ships no copy of Sidra's own license, so fetch it from the tag
+source=(
+    "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/wimpysworld/sidra/${pkgver}/LICENSE"
+)
 source_x86_64=(
     "${pkgname}-${pkgver}.AppImage::https://github.com/wimpysworld/sidra/releases/download/${pkgver}/Sidra-linux-x86_64.AppImage"
 )
 
+sha256sums=('8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004')
 sha256sums_x86_64=('15616d82676f9b32a887ccd790cbd24c577e0627fd3b82cc2fca7addcc09ba73')
 
 prepare() {
@@ -107,15 +112,9 @@ WRAPPER
     chmod -R u=rwX,go=rX "${pkgdir}/usr/share/icons"
 
     # ── License ────────────────────────────────────────────────────────────────
-    # Install custom license (BlueOak-1.0.0)
-    # Check common locations/names for the license file
-    for _license in LICENSE LICENSE.md LICENSE.txt; do
-        if [[ -f "squashfs-root/${_license}" ]]; then
-            install -Dm644 "squashfs-root/${_license}" \
-                "${pkgdir}/usr/share/licenses/${pkgname}/${_license}"
-            break
-        fi
-    done
+    # BlueOak-1.0.0 is not in Arch's common licenses, so the package must ship it
+    install -Dm644 "${pkgname}-${pkgver}-LICENSE" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
     # ── Fix permissions ────────────────────────────────────────────────────────
     chmod -R u=rwX,go=rX "${pkgdir}/opt/sidra/"
